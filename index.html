@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dictionary</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🤍</div>
+        <div>
+          <h1>Dictionary</h1>
+          <p class="sub"></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <label class="search" aria-label="Search dictionary">
+          <span class="icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search words…" autocomplete="off" />
+        </label>
+
+        <button id="resetBtn" class="btn ghost" type="button" title="Restore default words">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <aside class="list" aria-label="Word list">
+        <div class="list-head">
+          <span class="pill" id="countPill">0 words</span>
+          <span class="hint">Click a word to view it</span>
+        </div>
+
+        <ul id="wordList" class="word-list" role="list"></ul>
+
+        <div class="list-footer">
+          <p class="tiny">
+            Deleting a word removes it from the dictionary. (you can only remove 1 word XOXO)
+          </p>
+        </div>
+      </aside>
+
+      <article class="entry" aria-label="Definition panel">
+        <div id="emptyState" class="empty">
+          <h2>Choose a word</h2>
+        </div>
+
+        <div id="entryView" class="entry-view hidden">
+          <div class="entry-top">
+            <div>
+              <h2 id="entryWord">Word</h2>
+              <div class="meta">
+                <span class="tag" id="entryPart">noun</span>
+                <span class="dot">•</span>
+                <span class="ipa" id="entryIpa">/wɜːd/</span>
+              </div>
+            </div>
+
+            <div class="entry-actions">
+              <button id="deleteBtn" class="btn danger" type="button">
+                Delete
+              </button>
+            </div>
+          </div>
+
+          <div class="definition-card">
+            <h3>Definition</h3>
+            <p id="entryDef" class="definition"></p>
+          </div>
+
+          <div class="note">
+            <span class="sparkle" aria-hidden="true">✦</span>
+            <p id="entryNote" class="tiny"></p>
+          </div>
+        </div>
+
+        <div id="allGone" class="all-gone hidden">
+          <h2>Dictionary = empty 😭</h2>
+          <p>That’s a full clean slate. Hit <b>Reset</b> to bring the words back.</p>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer">
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

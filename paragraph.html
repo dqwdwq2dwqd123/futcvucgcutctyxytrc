@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Maria 🤍</title>
+
+  <style>
+    :root{
+      --bg:#fff0f6;
+      --card: rgba(255,255,255,0.78);
+      --stroke: rgba(255, 170, 205, 0.55);
+      --text:#2b2330;
+      --muted: rgba(43, 35, 48, 0.65);
+      --shadow: 0 18px 50px rgba(255, 123, 182, 0.18);
+      --shadow2: 0 10px 30px rgba(0,0,0,0.06);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 600px at 15% 10%, #ffe2ef 0%, var(--bg) 55%, #fff7fb 100%);
+      display:grid;
+      place-items:center;
+      padding: 18px;
+    }
+
+    .wrap{ width:min(900px, 100%); }
+
+    .header{
+      display:flex;
+      gap: 12px;
+      align-items:center;
+      margin-bottom: 12px;
+    }
+
+    .logo{
+      width: 44px;
+      height:44px;
+      display:grid;
+      place-items:center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,123,182,0.24), rgba(255,182,214,0.34));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow2);
+      font-size: 18px;
+    }
+
+    h1{
+      margin:0;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+
+    .sub{
+      margin:2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height:1.35;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    /* ✅ Auto-height scratch container */
+    .scratch-area{
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,170,205,0.40);
+      background: rgba(255,255,255,0.62);
+      box-shadow: var(--shadow2);
+    }
+
+    /* ✅ Message now takes up space naturally (NOT absolute) */
+    .message{
+      position: relative;
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      background: rgba(255,123,182,0.16);
+      border: 1px solid rgba(255,123,182,0.22);
+    }
+
+    .msg{
+      margin:0;
+      font-size: 16px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .sig{
+      margin-top: 6px;
+      font-weight: 800;
+      opacity: .9;
+    }
+
+    /* Canvas stays on top, scratch layer */
+    canvas{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      touch-action:none;
+      cursor: crosshair;
+    }
+
+    .footer{
+      margin-top:10px;
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      flex-wrap:wrap;
+      color: var(--muted);
+      font-size:12px;
+    }
+
+    .btn{
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,0.75);
+      padding:10px 14px;
+      border-radius:16px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .btn:hover{ background: rgba(255,255,255,0.9); }
+
+    @media (max-width:600px){
+      .msg{ font-size: 14.8px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="header">
+      <div class="logo">🤍</div>
+      <div>
+        <h1>Scratch and watch the magic happen darling</h1>
+        <p class="sub">Rub the pastel pink layer away to reveal the message 🤍</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="scratch-area" id="scratchArea">
+
+        <!-- Message underneath -->
+        <div class="message" id="messageBox">
+          <span class="pill">Hidden message</span>
+
+          <p class="msg">
+HEY BEAUTIFULLL,
+
+I’m sorry for last night poop, it wasnae right and was super UNCOOL and NOT awesome sauce you deserve better than abuse and meanness, which is why it end HERE darling, no more of it poop.
+
+I care about you more than words can explain poop, last night was a miscommunication on my end poop, I shouldn't have done it poop, it was completely wrong on so many levels, you cannot do any wrong darling, you are my WIFEYY FATTEST ASS GORGEOUS GIRL, PRETTIEST GIRL EVER BADDIE BOT BOPPP, who can do no wrong darling.
+
+I’m so sorry darling on so many levels, I even have an all black outfit on right now, because thats how much of a mourning state I am in, please can you find it in the kindness of your SUPPERR DUPPER MASSIVE BIG HEART to allow me the chance to be your bestest friend ever.
+
+Darling I love talking to you and spending time with you, its my favourite thing to do, Nothing else matters darling, only you.
+
+Thank you for taking the time to read this darling,
+
+I love you so so so so much Maria 🤍
+          </p>
+
+          <p class="sig">Yours faithfully, Your Hubby</p>
+        </div>
+
+        <!-- Scratch canvas -->
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+
+      <div class="footer">
+        <span id="progressText">Scratch progress: 0%</span>
+        <button class="btn" id="resetScratch" type="button">Reset scratch</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("scratchCanvas");
+    const area = document.getElementById("scratchArea");
+    const ctx = canvas.getContext("2d", { willReadFrequently:true });
+    const progressEl = document.getElementById("progressText");
+    const resetBtn = document.getElementById("resetScratch");
+
+    const BRUSH_RADIUS = 50;
+    let isDown = false;
+
+    function resizeCanvas(){
+      // Canvas must match the *current* height of the scratch area (which is now based on text)
+      const rect = area.getBoundingClientRect();
+      canvas.width = Math.floor(rect.width * devicePixelRatio);
+      canvas.height = Math.floor(rect.height * devicePixelRatio);
+      canvas.style.width = rect.width + "px";
+      canvas.style.height = rect.height + "px";
+      drawOverlay();
+    }
+
+    function drawOverlay(){
+      ctx.setTransform(1,0,0,1,0,0);
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      // ✅ Pastel pink layer
+      ctx.fillStyle = "rgba(255,192,221,0.96)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      // soft dots pattern
+      ctx.globalAlpha = 0.12;
+      ctx.fillStyle = "#fff";
+      for(let y=30;y<canvas.height;y+=48){
+        for(let x=30;x<canvas.width;x+=64){
+          ctx.beginPath();
+          ctx.arc(x,y,10,0,Math.PI*2);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // scratching erases
+      ctx.globalCompositeOperation="destination-out";
+      progressEl.textContent="Scratch progress: 0%";
+    }
+
+    function getPos(e){
+      const rect = canvas.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      return { x: x * devicePixelRatio, y: y * devicePixelRatio };
+    }
+
+    function scratch(x,y){
+      ctx.beginPath();
+      ctx.arc(x,y,BRUSH_RADIUS*devicePixelRatio,0,Math.PI*2);
+      ctx.fill();
+      updateProgress();
+    }
+
+    function updateProgress(){
+      const img = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+      let clear=0, step=18;
+      for(let i=3;i<img.length;i+=4*step){
+        if(img[i]===0) clear++;
+      }
+      const total = Math.floor(img.length/(4*step));
+      const pct = Math.round((clear/total)*100);
+      progressEl.textContent = `Scratch progress: ${pct}%`;
+    }
+
+    function down(e){ isDown=true; const p=getPos(e); scratch(p.x,p.y); e.preventDefault(); }
+    function move(e){ if(!isDown) return; const p=getPos(e); scratch(p.x,p.y); e.preventDefault(); }
+    function up(){ isDown=false; }
+
+    canvas.addEventListener("mousedown", down);
+    canvas.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", up);
+
+    canvas.addEventListener("touchstart", down, {passive:false});
+    canvas.addEventListener("touchmove", move, {passive:false});
+    canvas.addEventListener("touchend", up);
+
+    resetBtn.addEventListener("click", drawOverlay);
+
+    // ✅ IMPORTANT: wait a tick so layout calculates height, then size canvas
+    window.addEventListener("load", () => {
+      setTimeout(resizeCanvas, 0);
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+  </script>
+</body>
+</html>
